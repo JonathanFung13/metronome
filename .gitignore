@@ -1,0 +1,16 @@
+# IDE
+.idea/
+.vscode/
+
+# Node.js dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

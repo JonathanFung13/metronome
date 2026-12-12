@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Offline Practice Metronome</title>
+<script src="./theme.js"></script>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main>
+<div class="normal-only header"><h1>Metronome</h1><p class="sub">Offline · Practice edition</p><button class="theme-toggle" id="themeToggle" aria-label="Change theme">System</button></div>
+<div class="practice-head"><div class="practice-bpm"><span id="practiceBpm">100</span> <span>BPM</span></div><div class="practice-head-controls"><button class="theme-toggle" id="practiceTheme" aria-label="Change theme">System</button><button id="exitPractice">✕ Exit practice</button></div></div>
+<div class="normal-only">
+<div class="top"><div class="bpm"><input type="number" id="bpm" min="30" max="300" inputmode="numeric" value="100" aria-label="Beats per minute"><small>BEATS PER MINUTE</small><span id="tempoMark" class="tempo-mark"></span></div></div>
+<div class="tempo-controls"><button id="minus5">− 5</button><button id="minus">− 1</button><button id="plus">+ 1</button><button id="plus5">+ 5</button></div>
+<input class="slider" type="range" id="bpmSlider" min="30" max="300" value="100" aria-label="Adjust tempo">
+</div>
+<div id="beats" class="beats" aria-label="Flashing beats"></div>
+<div class="pendulum" id="pendulum" aria-label="Swinging pendulum"><div class="arc"></div><div id="arm" class="arm"><div class="weight"></div></div><div class="pivot"></div></div>
+<div class="normal-only">
+<div class="legend"><span><b>Amber</b> = beat 1 · Blue = other beats</span><label class="check"><input id="flash" type="checkbox" checked>Flash</label></div>
+<div class="row"><label for="mode">Output</label><select id="mode"><option value="sound">Ticking sound</option><option value="vibrate">Vibration only</option><option value="both">Sound + vibration</option></select></div>
+<div class="row"><label for="meter">Beats per bar</label><select id="meter"><option value="1">1 (no accent)</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+<div class="row"><label for="subdivision">Subdivisions</label><select id="subdivision"><option value="1">Quarter notes (1)</option><option value="2">Eighth notes (2)</option><option value="3">Triplets (3)</option><option value="4">Sixteenth notes (4)</option></select></div>
+<div class="row"><label class="check"><input id="accent" type="checkbox" checked>Accent first beat</label></div>
+<div class="row volume"><label for="volume">Volume</label><input type="range" id="volume" min="0" max="100" value="65"><output id="volumeValue">65%</output></div>
+<button id="start">▶ Start</button><div class="tempo-actions"><button id="tap">Tap tempo</button><button id="presetToggle" aria-expanded="false" aria-controls="presetList">Tempo presets ▾</button></div><div id="presetList" class="preset-list" hidden></div>
+<button id="installApp" hidden>Install app</button><p id="installHelp" hidden></p><div class="practice-entry"><button id="enterPractice">⛶ Full-screen practice mode</button></div>
+</div>
+<div class="practice-actions"><button id="practiceStart">▶ Start</button><button id="practiceTap">Tap tempo</button></div>
+<p id="status" class="status" role="status" aria-live="polite">Ready · settings saved on this device when supported</p>
+<div class="foot normal-only">Keep the screen on while playing. Do Not Disturb may block vibration.</div>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>

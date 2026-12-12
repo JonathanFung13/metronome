@@ -1,0 +1,16 @@
+{
+  "name": "practice-metronome",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node --check src/app.js && node --check src/theme.js && node --check src/sw.js"
+  },
+  "devDependencies": {
+    "terser": "5.31.6",
+    "clean-css": "5.3.3",
+    "html-minifier-terser": "7.2.0"
+  }
+}
